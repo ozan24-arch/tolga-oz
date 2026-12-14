@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assoc. Prof. Dr. Tolga Öz</title>
+<meta name="description" content="Academic website of Assoc. Prof. Dr. Tolga Öz">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand">Tolga Öz</a>
+    <nav id="menu">
+      <a href="#about" data-i18n="nav_about"></a>
+      <a href="#research" data-i18n="nav_research"></a>
+      <a href="#publications" data-i18n="nav_pubs"></a>
+      <a href="#news" data-i18n="nav_news"></a>
+      <a href="#cv" data-i18n="nav_cv"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="lang">
+      <button data-lang="en" class="active" aria-label="English" title="English">
+        <svg viewBox="0 0 60 40"><clipPath id="c"><rect width="60" height="40"/></clipPath><g clip-path="url(#c)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></g></svg>
+      </button>
+      <button data-lang="tr" aria-label="Türkçe" title="Türkçe">
+        <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#E30A17"/><circle cx="22" cy="20" r="9" fill="#fff"/><circle cx="25" cy="20" r="7.2" fill="#E30A17"/><polygon points="34,20 40.5,17.9 36.5,23.4 36.5,16.6 40.5,22.1" fill="#fff"/></svg>
+      </button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="net"></canvas>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="eyebrow" data-i18n="hero_eyebrow"></p>
+        <h1>Assoc. Prof. Dr.<br><span>Tolga Öz</span></h1>
+        <p class="role"><span id="typed"></span><i class="caret"></i></p>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <div class="cta">
+          <a class="btn primary" href="#research" data-i18n="hero_cta1"></a>
+          <a class="btn" href="#contact" data-i18n="hero_cta2"></a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="assets/tolga-oz.jpg" alt="Assoc. Prof. Dr. Tolga Öz">
+      </div>
+    </div>
+    <div class="wrap stats">
+      <div><b data-count="360" data-suf="+">0</b><span data-i18n="st_cit"></span></div>
+      <div><b data-count="6" data-suf="">0</b><span data-i18n="st_h"></span></div>
+      <div><b data-count="25" data-suf="+">0</b><span data-i18n="st_yrs"></span></div>
+      <div><b data-count="4" data-suf="">0</b><span data-i18n="st_deg"></span></div>
+    </div>
+  </section>
+
+  <section id="about" class="sec">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="about_h"></h2>
+      <div class="grid2 reveal">
+        <p data-i18n="about_p"></p>
+        <ul class="facts">
+          <li><b data-i18n="f_pos"></b><span data-i18n="f_pos_v"></span></li>
+          <li><b data-i18n="f_inst"></b><span data-i18n="f_inst_v"></span></li>
+          <li><b data-i18n="f_loc"></b><span data-i18n="f_loc_v"></span></li>
+          <li><b data-i18n="f_lang"></b><span data-i18n="f_lang_v"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="sec alt">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="research_h"></h2>
+      <div class="cards reveal">
+        <article class="card"><h3 data-i18n="r1_t"></h3><p data-i18n="r1_p"></p></article>
+        <article class="card"><h3 data-i18n="r2_t"></h3><p data-i18n="r2_p"></p></article>
+        <article class="card"><h3 data-i18n="r3_t"></h3><p data-i18n="r3_p"></p></article>
+        <article class="card"><h3 data-i18n="r4_t"></h3><p data-i18n="r4_p"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications" class="sec">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="pubs_h"></h2>
+      <ol class="pubs reveal" id="pubs-sel"></ol>
+      <h3 class="sub" data-i18n="pubs_recent"></h3>
+      <ol class="pubs reveal" id="pubs-auto"><li class="muted" data-i18n="loading"></li></ol>
+      <p class="muted"><span data-i18n="pubs_note"></span> <a href="https://orcid.org/0000-0002-3608-2090" target="_blank" rel="noopener">ORCID 0000-0002-3608-2090</a></p>
+    </div>
+  </section>
+
+  <section id="news" class="sec alt" hidden>
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="news_h"></h2>
+      <div class="cards reveal" id="news-list"></div>
+    </div>
+  </section>
+
+  <section id="cv" class="sec">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="edu_h"></h2>
+      <div class="timeline reveal" id="edu"></div>
+      <h3 class="sub" data-i18n="cert_h"></h3>
+      <div class="timeline reveal" id="certs"></div>
+      <h2 class="reveal gap" data-i18n="exp_h"></h2>
+      <div class="timeline reveal" id="exp"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="sec alt">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="contact_h"></h2>
+      <ul class="contact reveal">
+        <li><b data-i18n="ct_mail"></b><a href="mailto:tolga.oz@akun.edu.tr">tolga.oz@akun.edu.tr</a><a href="mailto:oz.tolga@outlook.com">oz.tolga@outlook.com</a></li>
+        <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/assoc-prof-do%C3%A7-dr-tolga-%C3%B6z-41842243" target="_blank" rel="noopener">Tolga Öz on LinkedIn</a></li>
+        <li><b>ORCID</b><a href="https://orcid.org/0000-0002-3608-2090" target="_blank" rel="noopener">0000-0002-3608-2090</a></li>
+        <li><b data-i18n="f_loc"></b><span data-i18n="f_loc_v"></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Tolga Öz · <span data-i18n="foot"></span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
