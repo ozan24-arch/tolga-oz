@@ -117,15 +117,20 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 
 function tl(rows){return rows.map(r=>`<div><span class="yr">${esc(r[0])}</span><p><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?" · "+esc(r[3]):""}</small></p></div>`).join("")}
 function pubList(rows){return rows.map(r=>{
-  const link=/^https:/.test(r[3]||"")?r[3]:r[3]?"https://doi.org/"+r[3]:"", t=esc(r[1]);
-  return `<li><span class="yr">${esc(r[0])}</span><div><b>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}${r[4]?` <span class="tag cites">${r[4]} ${T[lang].cites}</span>`:""}</em></div></li>`;
+  const link=/^https:/.test(r[3]||"")?r[3]:r[3]?"https://doi.org/"+r[3]:"", t=esc(r[1]), w=inWos(r[1],r[3]);
+  return `<li><span class="yr">${esc(r[0])}</span><div><b>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}${r[4]?` <span class="tag cites">${r[4]} ${T[lang].cites}</span>`:""}${w?` <a class="tag cites" href="${esc(w.url)}" target="_blank" rel="noopener">Web of Science</a>`:""}</em></div></li>`;
 }).join("")}
 
 // Selected publications: most cited on Google Scholar (scholar.json); T.pubs is only the fallback
 let scholar=null, pubsAll=false;
+let wos=[]; // Web of Science records (wos.json): second source, refreshed monthly
+const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu,"");
+const sameWork=(a,b)=>{const [x,y]=[norm(a),norm(b)];return x===y||(Math.min(x.length,y.length)>=30&&(x.startsWith(y)||y.startsWith(x)))};
+const inWos=(title,url)=>wos.find(w=>(w.doi&&String(url||"").toLowerCase().endsWith(w.doi))||sameWork(w.title,title));
 const PUBS_MAX=8;
 function renderSelected(){
-  const rows=scholar?scholar.map(a=>[a.year||"–",a.title,a.venue,a.url,a.cites]):T[lang].pubs;
+  const rows=scholar?scholar.map(a=>[a.year||"–",a.title,a.venue,a.url,a.cites]):T[lang].pubs.slice();
+  wos.filter(w=>!rows.some(r=>sameWork(w.title,r[1]))).forEach(w=>rows.push([w.year||"–",w.title,w.venue,w.doi||w.url,0]));
   $("#pubs-sel").innerHTML=pubList(pubsAll?rows:rows.slice(0,PUBS_MAX));
   $("#pubs-more").hidden=pubsAll||rows.length<=PUBS_MAX;
   $("#pubs-src").hidden=!scholar;
@@ -195,6 +200,8 @@ fetch("posts.json").then(r=>r.json()).then(d=>{
     .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   renderPosts();
 }).catch(()=>{});
+
+fetch("wos.json").then(r=>r.json()).then(d=>{if(d.length){wos=d;renderSelected();renderAuto()}}).catch(()=>{});
 
 // Google Scholar citations and h-index: scholar.json is refreshed by the GitHub Action
 fetch("scholar.json").then(r=>r.json()).then(d=>{

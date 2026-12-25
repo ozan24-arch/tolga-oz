@@ -1,0 +1,23 @@
+name: Web of Science güncelle (aylık)
+on:
+  schedule:
+    - cron: "40 7 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: site-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/update.py wos
+        env:
+          WOS_API_KEY: ${{ secrets.WOS_API_KEY }}
+      - run: |
+          git add wos.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Web of Science list"
+          git push

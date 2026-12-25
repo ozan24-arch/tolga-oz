@@ -1,11 +1,13 @@
 """Site data updates, run by GitHub Actions.
   update.py columns  -> new newspaper columns into posts.json, from the author page
   update.py scholar  -> scholar.json from SerpApi (SERPAPI_KEY)
+  update.py wos      -> wos.json from the Web of Science Starter API (WOS_API_KEY)
   update.py post     -> add one entry to posts.json (POST_URL, POST_TYPE, POST_TITLE, POST_DATE)
 """
-import datetime, json, os, re, sys, urllib.parse, urllib.request
+import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 
 SCHOLAR_ID = "927c7voAAAAJ"
+RESEARCHER_ID = "HHZ-5241-2022"
 AUTHOR_PAGE = "https://www.kibristurk.com/doc-dr-tolga-oz"
 
 env = lambda k: os.environ.get(k, "").strip()
@@ -66,6 +68,42 @@ def scholar():
     print(f"{n} citations, {len(articles)} articles")
     save("scholar.json", {"citations": n, "h_index": row.get("h_index", {}).get("all"), "articles": articles})
 
+def wos():
+    if not env("WOS_API_KEY"):
+        print("WOS_API_KEY is not set, skipping")
+        return
+    hits, page, total = [], 1, None
+    while total is None or (len(hits) < total and page <= 10):
+        q = urllib.parse.urlencode({"db": "WOS", "q": f"AI=({RESEARCHER_ID})", "limit": 50, "page": page})
+        req = urllib.request.Request("https://api.clarivate.com/apis/wos-starter/v1/documents?" + q,
+                                     headers={"X-ApiKey": env("WOS_API_KEY"), "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.load(r)
+        except Exception as e:
+            sys.exit(f"Web of Science request failed: {type(e).__name__} {getattr(e, 'code', '')}")
+        total = d.get("metadata", {}).get("total", 0)
+        got = d.get("hits") or []
+        if not got:
+            break
+        hits += got
+        page += 1
+        time.sleep(1.5)
+    docs = []
+    for h in hits:
+        s = h.get("source") or {}
+        if not h.get("title"):
+            continue
+        docs.append({"title": " ".join(re.sub(r"<[^>]+>", "", h["title"]).split()),
+                     "year": str(s.get("publishYear") or ""), "venue": s.get("sourceTitle") or "",
+                     "doi": ((h.get("identifiers") or {}).get("doi") or "").lower(),
+                     "url": "https://www.webofscience.com/wos/woscc/full-record/" + h["uid"]})
+    if not docs:
+        sys.exit("No documents in the response, keeping the old list")
+    docs.sort(key=lambda a: (-int(a["year"] or 0), a["title"]))
+    print(f"{len(docs)} Web of Science documents")
+    save("wos.json", docs)
+
 def post():
     url = env("POST_URL")
     if not re.match(r"https://[^\s\"<>]+$", url):
@@ -83,4 +121,4 @@ def post():
     if date: p["date"] = date
     save("posts.json", [p] + posts)
 
-{"columns": columns, "scholar": scholar, "post": post}[sys.argv[1]]()
+{"columns": columns, "scholar": scholar, "wos": wos, "post": post}[sys.argv[1]]()
