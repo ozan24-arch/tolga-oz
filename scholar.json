@@ -1,4 +1,223 @@
 {
  "citations": 439,
- "h_index": 9
+ "h_index": 9,
+ "articles": [
+  {
+   "title": "The interplay of corporate social responsibility, innovation capability, organizational learning, and sustainable value creation: does stakeholder engagement matter?",
+   "year": "2024",
+   "venue": "Sustainability 16 (13), 5511, 2024",
+   "cites": 182,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:0EnyYjriUFMC"
+  },
+  {
+   "title": "How industry 4.0 technologies enhance supply chain resilience: The interplay of agility, adaptability, and customer integration in manufacturing firms",
+   "year": "2025",
+   "venue": "Sustainability 17 (17), 7922, 2025",
+   "cites": 75,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:_kc_bZDykSQC"
+  },
+  {
+   "title": "The Use of Artificial Intelligence for Smart Decision-Making in Smart Cities: A Moderated Mediated Model of Technology Anxiety and Internal Threats of IoT",
+   "year": "2022",
+   "venue": "Mathematical Problems in Engineering 2022, 2022",
+   "cites": 37,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:YsMSGLbcyi4C"
+  },
+  {
+   "title": "Perceived leadership support, safety citizenship, and employee safety behavior in the construction industry: The role of safety learning",
+   "year": "2024",
+   "venue": "Buildings 14 (10), 3260, 2024",
+   "cites": 29,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:5nxA0vEk-isC"
+  },
+  {
+   "title": "The role of government support in adopting green supply chain management: the influence of green market orientation and employee environmental commitment in Libya",
+   "year": "2025",
+   "venue": "Sustainability 17 (7), 3012, 2025",
+   "cites": 21,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:Zph67rFs4hoC"
+  },
+  {
+   "title": "From fossil dependence on sustainability: The effects of energy transition, green growth, and financial inclusion on environmental degradation in the MENA region",
+   "year": "2025",
+   "venue": "Energies 18 (14), 3668, 2025",
+   "cites": 16,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:M3ejUd6NZC8C"
+  },
+  {
+   "title": "PLSCO: An Optimization-Driven Approach for Enhancing Predictive Maintenance Accuracy in Intelligent Manufacturing.",
+   "year": "2025",
+   "venue": "Processes 13 (9), 2707, 2025",
+   "cites": 15,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:4TOpqqG69KYC"
+  },
+  {
+   "title": "Migrative armadillo optimization enabled a one-dimensional quantum convolutional neural network for supply chain demand forecasting",
+   "year": "2025",
+   "venue": "Plos one 20 (3), e0318851, 2025",
+   "cites": 14,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:kNdYIx-mwKoC"
+  },
+  {
+   "title": "Acceptance rate prediction of blockchain in automotive supply chain management with a Bayesian distributive gradient integrated BiLSTM",
+   "year": "2024",
+   "venue": "IEEE Access 12, 171777-171789, 2024",
+   "cites": 9,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:8k81kl-MbHgC"
+  },
+  {
+   "title": "Paralı Askerlerden Özel Askerî Şirketlere Savunma Yönetimi Teknolojileri Uygulamaları",
+   "year": "2020",
+   "venue": "Güvenlik Stratejileri Dergisi 16 (34), 309-339, 2020",
+   "cites": 8,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:UeHWp8X0CEIC"
+  },
+  {
+   "title": "From disaster to flourish: how and when supply chain memory drives supply chain performance under the knowledge-based view",
+   "year": "2025",
+   "venue": "Kybernetes, 2025",
+   "cites": 5,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:aqlVkmm33-oC"
+  },
+  {
+   "title": "Reverse Logistics and Applications in Defense Industry",
+   "year": "2007",
+   "venue": "Sosyal Bilimler Enstitüsü, 2007",
+   "cites": 5,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:WF5omc3nYNoC"
+  },
+  {
+   "title": "Supply chain risk prediction using elite attentive foraging optimized incremental distributed learning based deep gradient boosting model",
+   "year": "2025",
+   "venue": "Discover Computing 28 (1), 2025",
+   "cites": 4,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:qxL8FJ1GzNcC"
+  },
+  {
+   "title": "The turkish defense industry in the post-cold War Era: Bound to emerge",
+   "year": "2023",
+   "venue": "Military Innovation in Türkiye, 34-55, 2023",
+   "cites": 4,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:Se3iqnhoufwC"
+  },
+  {
+   "title": "How Family–Work Conflict Shapes Construction Workers’ Safety Behavior: The Roles of Fatigue and Supervisor Support",
+   "year": "2026",
+   "venue": "Buildings 16 (13), 2487, 2026",
+   "cites": 3,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:4DMP91E08xMC"
+  },
+  {
+   "title": "Savunma Harcamaları",
+   "year": "2021",
+   "venue": "Savunma, 2021",
+   "cites": 3,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:eQOLeE2rZwMC"
+  },
+  {
+   "title": "The Present Role of Anti-Drone Technologies in Modern Warfare and Projected Developments",
+   "year": "2019",
+   "venue": "Güvenlik Stratejileri Dergisi 15 (32), 691-711, 2019",
+   "cites": 3,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:2osOgNQ5qMEC"
+  },
+  {
+   "title": "Secure and Optimum Fuel Distribution of NATO",
+   "year": "2018",
+   "venue": "Journal of Applied Security Research 13 (2), 186-198, 2018",
+   "cites": 3,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:u-x6o8ySG0sC"
+  },
+  {
+   "title": "Askerî Karar Verme Sürecinin Taktik ve Operatif Seviyede Etkinliği ve Eğitim İhtiyacı",
+   "year": "2020",
+   "venue": "Güvenlik Stratejileri Dergisi 16 (36), 947-975, 2020",
+   "cites": 2,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:Tyk-4Ss8FVUC"
+  },
+  {
+   "title": "The Effects of Defence Expenditures on Growth: The Case Of Turkey",
+   "year": "2020",
+   "venue": "Journal of Defense Resources Management 11 (2), 2020",
+   "cites": 1,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:IjCSPb-OGe4C"
+  },
+  {
+   "title": "Sustainable HRM, Circular Economy Orientation, Green Supply Chain Integration, and Triple Bottom Line Performance: A Cross-Rater Study of Manufacturing Firms in Seven Emerging …",
+   "year": "2026",
+   "venue": "Sustainability 18 (22), 11761, 2026",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:Wp0gIr-vW9MC"
+  },
+  {
+   "title": "Di-AEFA: Diversified Artificial Electric Field Algorithm for Global Numerical Optimization",
+   "year": "2024",
+   "venue": "2024 8th International Symposium on Innovative Approaches in Smart …, 2024",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:KlAtU1dfN6UC"
+  },
+  {
+   "title": "Investigation of the Job Satisfaction, Motivation and Organizational Commitment Levels of Academics",
+   "year": "2024",
+   "venue": "LAÜ Sosyal Bilimler Dergisi 14 (2), 136-160, 2024",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:UebtZRa9Y70C"
+  },
+  {
+   "title": "Cultivating Employee Mental Health and Performance in The Post-COVID Work Environment: A Philosophical and Cultural Perspective",
+   "year": "2023",
+   "venue": "Cultura. International Journal of Philosophy of Culture and, 300-322, 2023",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:hqOjcs7Dif8C"
+  },
+  {
+   "title": "CHAPTER VI PANDEMIC EFFECTS ON THE LOGISTICS SECTOR WITHIN THE SCOPE OF RISK MANAGEMENT",
+   "year": "2022",
+   "venue": "COVID-19 and a World in Chaos, 111, 2022",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:YOwf2qJgpHMC"
+  },
+  {
+   "title": "ARKTİKA'da Çevresel Değişimlerin JEO-LOJİSTİK Faaliyetlere Etkileri",
+   "year": "2021",
+   "venue": "Nobel Akademik Yayıncılık 1, 813-840, 2021",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:MXK_kJrjxJIC"
+  },
+  {
+   "title": "NATO Barişi Destekleme Harekâtı, ISAF için Lojistik Sürdürülebilirlikte bir Model Önerisi: Tamsayili Doğrusal Programlama Uygulaması",
+   "year": "2015",
+   "venue": "UHBAB, 242, 2015",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:u5HHmVD_uO8C"
+  },
+  {
+   "title": "Barışı Destekleme Harekâtında Sürdürülebilir Lojistik Destek: ISAF Örneği",
+   "year": "2013",
+   "venue": "Niğde Üniversitesi/Sosyal Bilimler Enstitüsü, 2013",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:d1gkVwhDpl0C"
+  },
+  {
+   "title": "Sivil Lojistik Sektörü ile KKK'lığının Lojistik Sınıflarında Görev Alan Personelin Alması Gereken Optimum Eğitim Sistemi ve Modelinin Tespiti",
+   "year": "2005",
+   "venue": "Ege Üniversitesi, 2005",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:roLk4NBRz8UC"
+  },
+  {
+   "title": "Örgüt İçi İletişim ve Bilgi Akışının Çalışanların Adalet Algısına Etkisi",
+   "year": "2005",
+   "venue": "Assessment 13, 41-52, 2005",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:W7OEmFMy1HYC"
+  },
+  {
+   "title": "Savunma Kaynaklarının Planlanması ve Yönetimi",
+   "year": "",
+   "venue": "Nobel Akademik Yayıncılık, 0",
+   "cites": 0,
+   "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=927c7voAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=927c7voAAAAJ:3fE2CSJIrl8C"
+  }
+ ]
 }

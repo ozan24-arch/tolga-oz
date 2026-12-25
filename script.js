@@ -24,7 +24,7 @@ en: {
  r2_t:"Logistics & Supply Chain",r2_p:"Military and NATO logistics, reverse logistics and supply chain sustainability and resilience.",
  r3_t:"Artificial Intelligence",r3_p:"AI applications in decision-making, logistics sustainment and defense.",
  r4_t:"Sustainability",r4_p:"Sustainable operations, green supply chains and long-term logistics models.",
- pubs_h:"Selected Publications",pubs_recent:"Indexed from WoS and ORCID",loading:"Loading…",
+ pubs_h:"Selected Publications",cites:"citations",pubs_src:"Most cited first, updated daily from",pubs_recent:"Indexed from WoS and ORCID",loading:"Loading…",
  pubs_note:"Updated automatically via OpenAlex:",pubs_fail:"Could not load recent works. Please see ORCID.",
  news_h:"Columns & News",news_view:"View on LinkedIn →",news_read:"Read more →",news_more:"Show more",news_empty:"Columns, news and announcements are shared on LinkedIn.",news_follow:"Follow on LinkedIn →",ty_column:"Column",ty_news:"News",ty_post:"LinkedIn",
  edu_h:"Education",cert_h:"Professional Training & Certificates",exp_h:"Experience",
@@ -75,7 +75,7 @@ tr: {
  r2_t:"Lojistik ve Tedarik Zinciri",r2_p:"Askerî ve NATO lojistiği, ters lojistik, tedarik zinciri sürdürülebilirliği ve dayanıklılığı.",
  r3_t:"Yapay Zekâ",r3_p:"Karar verme, lojistik idame ve savunmada yapay zekâ uygulamaları.",
  r4_t:"Sürdürülebilirlik",r4_p:"Sürdürülebilir operasyonlar, yeşil tedarik zinciri ve uzun vadeli lojistik modelleri.",
- pubs_h:"Seçilmiş Yayınlar",pubs_recent:"WoS ve ORCID'de İndekslenen Çalışmalar",loading:"Yükleniyor…",
+ pubs_h:"Seçilmiş Yayınlar",cites:"atıf",pubs_src:"En çok atıf alandan başlayarak, her gün güncellenir:",pubs_recent:"WoS ve ORCID'de İndekslenen Çalışmalar",loading:"Yükleniyor…",
  pubs_note:"OpenAlex üzerinden otomatik güncellenir:",pubs_fail:"Son çalışmalar yüklenemedi. Lütfen ORCID profiline bakınız.",
  news_h:"Köşe Yazıları & Haberler",news_view:"LinkedIn'de gör →",news_read:"Devamını oku →",news_more:"Daha fazla göster",news_empty:"Köşe yazıları, haberler ve duyurular LinkedIn üzerinden paylaşılıyor.",news_follow:"LinkedIn'de takip et →",ty_column:"Köşe Yazısı",ty_news:"Haber",ty_post:"LinkedIn",
  edu_h:"Eğitim",cert_h:"Mesleki Eğitim ve Sertifikalar",exp_h:"Deneyim",
@@ -117,10 +117,20 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 
 function tl(rows){return rows.map(r=>`<div><span class="yr">${esc(r[0])}</span><p><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?" · "+esc(r[3]):""}</small></p></div>`).join("")}
 function pubList(rows){return rows.map(r=>{
-  const doi=(r[3]||"").toLowerCase(), t=esc(r[1]);
-  return `<li><span class="yr">${esc(r[0])}</span><div><b>${doi?`<a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}</em></div></li>`;
+  const link=/^https:/.test(r[3]||"")?r[3]:r[3]?"https://doi.org/"+r[3]:"", t=esc(r[1]);
+  return `<li><span class="yr">${esc(r[0])}</span><div><b>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}${r[4]?` <span class="tag cites">${r[4]} ${T[lang].cites}</span>`:""}</em></div></li>`;
 }).join("")}
 
+// Selected publications: most cited on Google Scholar (scholar.json); T.pubs is only the fallback
+let scholar=null, pubsAll=false;
+const PUBS_MAX=8;
+function renderSelected(){
+  const rows=scholar?scholar.map(a=>[a.year||"–",a.title,a.venue,a.url,a.cites]):T[lang].pubs;
+  $("#pubs-sel").innerHTML=pubList(pubsAll?rows:rows.slice(0,PUBS_MAX));
+  $("#pubs-more").hidden=pubsAll||rows.length<=PUBS_MAX;
+  $("#pubs-src").hidden=!scholar;
+}
+$("#pubs-more").onclick=()=>{pubsAll=true;renderSelected()};
 function renderAuto(){
   const el=$("#pubs-auto");
   if(auto===null){el.innerHTML=`<li class="muted">${T[lang].loading}</li>`;return}
@@ -161,7 +171,7 @@ function setLang(l){
   document.querySelector("h1").firstChild.textContent=heroName[l];
   document.title=heroName[l]+" Tolga Öz";
   $("#edu").innerHTML=tl(t.edu); $("#certs").innerHTML=tl(t.certs); $("#exp").innerHTML=tl(t.exp);
-  $("#pubs-sel").innerHTML=pubList(t.pubs);
+  renderSelected();
   renderAuto(); renderPosts();
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
   localStorage.setItem("lang",l);
@@ -188,6 +198,7 @@ fetch("posts.json").then(r=>r.json()).then(d=>{
 
 // Google Scholar citations and h-index: scholar.json is refreshed by the GitHub Action
 fetch("scholar.json").then(r=>r.json()).then(d=>{
+  if(Array.isArray(d.articles)&&d.articles.length){scholar=d.articles;renderSelected()}
   if(!(d.citations>0))return;
   [["#st-cit",d.citations],["#st-h",d.h_index]].forEach(([s,n])=>{
     if(n>0){const b=$(s); b.dataset.count=n; b.dataset.suf=""; b.textContent=n}

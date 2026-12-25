@@ -46,7 +46,7 @@ def scholar():
     if not env("SERPAPI_KEY"):
         print("SERPAPI_KEY is not set, skipping")
         return
-    q = urllib.parse.urlencode({"engine": "google_scholar_author", "hl": "en",
+    q = urllib.parse.urlencode({"engine": "google_scholar_author", "hl": "en", "num": 100,
                                 "author_id": SCHOLAR_ID, "api_key": env("SERPAPI_KEY")})
     try:
         with urllib.request.urlopen("https://serpapi.com/search.json?" + q, timeout=60) as r:
@@ -57,7 +57,14 @@ def scholar():
     n = row.get("citations", {}).get("all")
     if not isinstance(n, int) or n <= 0:
         sys.exit("No citation count in the response, keeping the old value")
-    save("scholar.json", {"citations": n, "h_index": row.get("h_index", {}).get("all")})
+    articles = [{"title": " ".join(a["title"].split()), "year": str(a.get("year") or ""),
+                 "venue": a.get("publication") or "", "cites": (a.get("cited_by") or {}).get("value") or 0,
+                 "url": a.get("link") or ""} for a in d.get("articles", []) if a.get("title")]
+    if not articles:
+        sys.exit("No articles in the response, keeping the old list")
+    articles.sort(key=lambda a: (-a["cites"], -int(a["year"] or 0), a["title"]))
+    print(f"{n} citations, {len(articles)} articles")
+    save("scholar.json", {"citations": n, "h_index": row.get("h_index", {}).get("all"), "articles": articles})
 
 def post():
     url = env("POST_URL")
