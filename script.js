@@ -24,8 +24,8 @@ en: {
  r2_t:"Logistics & Supply Chain",r2_p:"Military and NATO logistics, reverse logistics and supply chain sustainability and resilience.",
  r3_t:"Artificial Intelligence",r3_p:"AI applications in decision-making, logistics sustainment and defense.",
  r4_t:"Sustainability",r4_p:"Sustainable operations, green supply chains and long-term logistics models.",
- pubs_h:"Selected Publications",pubs_recent:"Recent works (from ORCID / OpenAlex)",loading:"Loading…",
- pubs_note:"Updated automatically from",pubs_fail:"Could not load recent works. Please see ORCID.",
+ pubs_h:"Selected Publications",pubs_recent:"Indexed from WoS and ORCID",loading:"Loading…",
+ pubs_note:"Updated automatically via OpenAlex:",pubs_fail:"Could not load recent works. Please see ORCID.",
  news_h:"Columns & News",news_view:"View on LinkedIn →",news_read:"Read more →",news_more:"Show more",news_empty:"Columns, news and announcements are shared on LinkedIn.",news_follow:"Follow on LinkedIn →",ty_column:"Column",ty_news:"News",ty_post:"LinkedIn",
  edu_h:"Education",cert_h:"Professional Training & Certificates",exp_h:"Experience",
  contact_h:"Contact",ct_mail:"Email",foot:"All rights reserved.",
@@ -75,8 +75,8 @@ tr: {
  r2_t:"Lojistik ve Tedarik Zinciri",r2_p:"Askerî ve NATO lojistiği, ters lojistik, tedarik zinciri sürdürülebilirliği ve dayanıklılığı.",
  r3_t:"Yapay Zekâ",r3_p:"Karar verme, lojistik idame ve savunmada yapay zekâ uygulamaları.",
  r4_t:"Sürdürülebilirlik",r4_p:"Sürdürülebilir operasyonlar, yeşil tedarik zinciri ve uzun vadeli lojistik modelleri.",
- pubs_h:"Seçilmiş Yayınlar",pubs_recent:"Son çalışmalar (ORCID / OpenAlex)",loading:"Yükleniyor…",
- pubs_note:"Otomatik güncellenir:",pubs_fail:"Son çalışmalar yüklenemedi. Lütfen ORCID profiline bakınız.",
+ pubs_h:"Seçilmiş Yayınlar",pubs_recent:"WoS ve ORCID'de İndekslenen Çalışmalar",loading:"Yükleniyor…",
+ pubs_note:"OpenAlex üzerinden otomatik güncellenir:",pubs_fail:"Son çalışmalar yüklenemedi. Lütfen ORCID profiline bakınız.",
  news_h:"Köşe Yazıları & Haberler",news_view:"LinkedIn'de gör →",news_read:"Devamını oku →",news_more:"Daha fazla göster",news_empty:"Köşe yazıları, haberler ve duyurular LinkedIn üzerinden paylaşılıyor.",news_follow:"LinkedIn'de takip et →",ty_column:"Köşe Yazısı",ty_news:"Haber",ty_post:"LinkedIn",
  edu_h:"Eğitim",cert_h:"Mesleki Eğitim ve Sertifikalar",exp_h:"Deneyim",
  contact_h:"İletişim",ct_mail:"E-posta",foot:"Tüm hakları saklıdır.",
@@ -237,7 +237,7 @@ document.querySelectorAll("[data-count]").forEach(b=>{
   })(performance.now());
 });
 const links=[...document.querySelectorAll("#menu a")];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(e.target.id==="publications"?"works":e.target.id)))}}),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("main section[id]").forEach(s=>so.observe(s));
 
 // spotlight on cards
