@@ -7,13 +7,13 @@ const PROFILES = [
   ["LinkedIn", "https://www.linkedin.com/in/assoc-prof-do%C3%A7-dr-tolga-%C3%B6z-41842243"]
 ];
 const LINKEDIN = PROFILES[3][1];
-const NEWS_MAX = 6;
+const NEWS_MAX = 7; // one featured + six
 const T = {
 en: {
  nav_about:"About",nav_research:"Research",nav_pubs:"Publications",nav_news:"Columns & News",nav_cv:"CV",nav_contact:"Contact",
  hero_eyebrow:"Vice Rector · Dean of Aviation Management · Colonel (Ret.)",
  hero_lead:"Academic and retired Turkish Army colonel at the University of Mediterranean Karpasia (Northern Cyprus), working on defense industry, logistics and supply chain management, artificial intelligence applications and sustainability.",
- hero_cta1:"View Research",hero_cta2:"Get in Touch",
+ hero_cta0:"Read Columns",hero_cta1:"View Research",news_latest:"Latest column",hero_cta2:"Get in Touch",
  st_cit:"Google Scholar citations",st_h:"Google Scholar h-index",st_yrs:"Years of NATO & military service",st_books:"Works on Google Scholar",
  about_h:"About",
  about_p:"Assoc. Prof. Dr. Tolga Öz completed his undergraduate studies in Systems Engineering at the Turkish Military Academy in 1996. He holds master's degrees from Ege University and Dokuz Eylül University, and a PhD in Business Administration from Niğde University (2013). He became an Assistant Professor in 2017 and an Associate Professor in 2021. Alongside his academic work, he serves as Vice Rector and Dean of the Faculty of Aviation Management at the University of Mediterranean Karpasia. His research covers the defense industry, logistics and supply chain management, artificial intelligence applications and sustainability, with articles in SCI/SSCI-indexed journals, book chapters and conference papers. He also supervises master's and doctoral theses.",
@@ -64,7 +64,7 @@ tr: {
  nav_about:"Hakkında",nav_research:"Araştırma",nav_pubs:"Yayınlar",nav_news:"Köşe Yazıları & Haberler",nav_cv:"Özgeçmiş",nav_contact:"İletişim",
  hero_eyebrow:"Rektör Yardımcısı · Havacılık Yönetimi Fakültesi Dekanı · Emekli Albay",
  hero_lead:"University of Mediterranean Karpasia (Kuzey Kıbrıs) akademisyeni ve emekli Albay. Savunma sanayii, lojistik ve tedarik zinciri yönetimi, yapay zekâ uygulamaları ve sürdürülebilirlik üzerine çalışmaktadır.",
- hero_cta1:"Araştırmalar",hero_cta2:"İletişime Geç",
+ hero_cta0:"Köşe Yazıları",hero_cta1:"Araştırmalar",news_latest:"Son köşe yazısı",hero_cta2:"İletişime Geç",
  st_cit:"Google Scholar atıf",st_h:"Google Scholar h-indeksi",st_yrs:"Yıllık NATO ve askerî hizmet",st_books:"Google Scholar'da çalışma",
  about_h:"Hakkında",
  about_p:"Doç. Dr. Tolga Öz, lisans eğitimini 1996 yılında Kara Harp Okulu Sistem Mühendisliği bölümünde tamamlamıştır. Ege Üniversitesi ve Dokuz Eylül Üniversitesi'nden yüksek lisans, 2013 yılında Niğde Üniversitesi'nden İşletme alanında doktora derecesi almıştır. 2017'de Dr. Öğretim Üyesi, 2021'de Doçent unvanını almıştır. Akademik çalışmalarının yanında University of Mediterranean Karpasia'da Rektör Yardımcısı ve Havacılık Yönetimi Fakültesi Dekanı olarak görev yapmaktadır. Araştırma alanları arasında savunma sanayii, lojistik ve tedarik zinciri yönetimi, yapay zekâ uygulamaları ve sürdürülebilirlik bulunmaktadır. Bu alanlarda SCI/SSCI gibi uluslararası indekslerde taranan makaleleri, kitap bölümleri ve konferans bildirileri vardır. Aynı zamanda yüksek lisans ve doktora tezlerine danışmanlık yapmaktadır.",
@@ -137,12 +137,14 @@ function liPost(url){
 let newsAll=false;
 function renderPosts(){
   const t=T[lang], box=$("#news-list");
-  const shown=newsAll?posts:posts.slice(0,NEWS_MAX);
+  const shown=posts.slice(0,newsAll?undefined:NEWS_MAX);
+  const top=posts.find(p=>p.type==="column"); // newest column is featured first
+  if(top)shown.splice(0,shown.length,top,...posts.filter(p=>p!==top).slice(0,newsAll?undefined:NEWS_MAX-1));
   box.innerHTML = shown.map(p=>{
     const type=["column","news"].includes(p.type)?p.type:"post", li=/linkedin\.com/.test(p.url);
     const title=p["title_"+lang]||p.title||"", text=p["text_"+lang]||p.text||"";
     const when=p.date?new Date(p.date+"T12:00:00").toLocaleDateString(lang==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
-    return `<article class="card"><p class="meta"><span class="tag">${t["ty_"+type]}</span>${esc([p.source,when].filter(Boolean).join(" · "))}</p>`+
+    return `<article class="card${p===top?" featured":""}"><p class="meta"><span class="tag">${p===top?t.news_latest:t["ty_"+type]}</span>${esc([p.source,when].filter(Boolean).join(" · "))}</p>`+
       (title?`<h3>${esc(title)}</h3>`:"")+(text?`<p>${esc(text)}</p>`:"")+
       (p.embed?`<iframe src="${esc(p.embed)}" title="${esc(title||"LinkedIn")}" loading="lazy" allowfullscreen></iframe>`:"")+
       `<a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">${li?t.news_view:t.news_read}</a>`+

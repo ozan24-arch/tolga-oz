@@ -15,9 +15,9 @@
     <a href="#top" class="brand">Tolga Öz</a>
     <nav id="menu">
       <a href="#about" data-i18n="nav_about"></a>
+      <a href="#news" data-i18n="nav_news"></a>
       <a href="#research" data-i18n="nav_research"></a>
       <a href="#publications" data-i18n="nav_pubs"></a>
-      <a href="#news" data-i18n="nav_news"></a>
       <a href="#cv" data-i18n="nav_cv"></a>
       <a href="#contact" data-i18n="nav_contact"></a>
     </nav>
@@ -43,7 +43,8 @@
         <p class="role"><span id="typed"></span><i class="caret"></i></p>
         <p class="lead" data-i18n="hero_lead"></p>
         <div class="cta">
-          <a class="btn primary" href="#research" data-i18n="hero_cta1"></a>
+          <a class="btn primary" href="#news" data-i18n="hero_cta0"></a>
+          <a class="btn" href="#research" data-i18n="hero_cta1"></a>
           <a class="btn" href="#contact" data-i18n="hero_cta2"></a>
         </div>
       </div>
@@ -74,7 +75,15 @@
     </div>
   </section>
 
-  <section id="research" class="sec alt">
+  <section id="news" class="sec alt">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="news_h"></h2>
+      <div class="cards reveal" id="news-list"></div>
+      <button class="more" id="news-more" data-i18n="news_more" hidden></button>
+    </div>
+  </section>
+
+  <section id="research" class="sec">
     <div class="wrap">
       <h2 class="reveal" data-i18n="research_h"></h2>
       <div class="cards reveal research">
@@ -87,7 +96,7 @@
     </div>
   </section>
 
-  <section id="publications" class="sec">
+  <section id="publications" class="sec alt">
     <div class="wrap">
       <h2 class="reveal" data-i18n="pubs_h"></h2>
       <ol class="pubs reveal" id="pubs-sel"></ol>
@@ -95,14 +104,6 @@
       <ol class="pubs reveal" id="pubs-auto"><li class="muted" data-i18n="loading"></li></ol>
       <p class="muted"><span data-i18n="pubs_note"></span> <a href="https://orcid.org/0000-0002-3608-2090" target="_blank" rel="noopener">ORCID 0000-0002-3608-2090</a></p>
       <div class="profiles" id="profiles"></div>
-    </div>
-  </section>
-
-  <section id="news" class="sec alt">
-    <div class="wrap">
-      <h2 class="reveal" data-i18n="news_h"></h2>
-      <div class="cards reveal" id="news-list"></div>
-      <button class="more" id="news-more" data-i18n="news_more" hidden></button>
     </div>
   </section>
 
