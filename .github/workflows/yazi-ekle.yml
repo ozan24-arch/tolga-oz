@@ -1,0 +1,37 @@
+name: Yazı veya paylaşım ekle
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Bağlantı (LinkedIn paylaşımı, köşe yazısı veya haber)"
+        required: true
+      type:
+        description: "Tür"
+        type: choice
+        options: [post, column, news]
+        default: post
+      title:
+        description: "Başlık (LinkedIn paylaşımında boş kalabilir)"
+      date:
+        description: "Tarih YYYY-AA-GG (LinkedIn paylaşımında boş kalabilir)"
+permissions:
+  contents: write
+concurrency: site-data
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/update.py post
+        env:
+          POST_URL: ${{ inputs.url }}
+          POST_TYPE: ${{ inputs.type }}
+          POST_TITLE: ${{ inputs.title }}
+          POST_DATE: ${{ inputs.date }}
+      - run: |
+          git add posts.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add post"
+          git push

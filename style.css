@@ -146,3 +146,20 @@ footer{background:#060d22;color:#94a3b8;border:0}
 .cards.research{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
 .research .card{padding:24px 18px}
 .research .card h3{font-size:1rem;padding-bottom:2px}
+
+/* columns & news, profile links */
+nav a{white-space:nowrap}
+#news-list{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.card .meta{font-size:.82rem;margin-bottom:12px}
+.tag{display:inline-block;background:#dbeafe;color:var(--acc);font-weight:600;border-radius:6px;padding:2px 9px;margin-right:8px}
+.more{display:block;margin:28px auto 0;padding:11px 24px;border:1.5px solid var(--acc);border-radius:10px;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.more:hover{background:var(--acc);color:#fff}
+.profiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.profiles a{padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:.9rem}
+.profiles a:hover{border-color:var(--acc);background:var(--alt)}
+#news-list{align-items:start}
+.brand{white-space:nowrap}
+@media(min-width:821px) and (max-width:960px){.nav-in{gap:16px}nav{gap:14px}nav a{font-size:.86rem}}
+.card .alt-src{margin-left:18px}
+.pubs b a{color:inherit}.pubs b a:hover{color:var(--acc)}
+.tag.wos{font-style:normal;font-size:.76rem;margin:0 0 0 8px;padding:1px 8px}

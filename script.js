@@ -1,11 +1,20 @@
 const ORCID = "0000-0002-3608-2090";
+// Profile links: an empty url hides the button
+const PROFILES = [
+  ["Google Scholar", "https://scholar.google.com/citations?user=927c7voAAAAJ"],
+  ["Web of Science", ""], // filled from ORCID when a ResearcherID is linked there
+  ["ORCID", "https://orcid.org/"+ORCID],
+  ["LinkedIn", "https://www.linkedin.com/in/assoc-prof-do%C3%A7-dr-tolga-%C3%B6z-41842243"]
+];
+const LINKEDIN = PROFILES[3][1];
+const NEWS_MAX = 6;
 const T = {
 en: {
- nav_about:"About",nav_research:"Research",nav_pubs:"Publications",nav_news:"News",nav_cv:"CV",nav_contact:"Contact",
+ nav_about:"About",nav_research:"Research",nav_pubs:"Publications",nav_news:"Columns & News",nav_cv:"CV",nav_contact:"Contact",
  hero_eyebrow:"Vice Rector · Dean of Aviation Management · Colonel (Ret.)",
  hero_lead:"Academic and retired Turkish Army colonel at the University of Mediterranean Karpasia (Northern Cyprus), working on defense industry, logistics and supply chain management, artificial intelligence applications and sustainability.",
  hero_cta1:"View Research",hero_cta2:"Get in Touch",
- st_cit:"Google Scholar citations",st_h:"Web of Science h-index",st_yrs:"Years of NATO & military service",st_books:"Published books",
+ st_cit:"Google Scholar citations",st_h:"Google Scholar h-index",st_yrs:"Years of NATO & military service",st_books:"Works on Google Scholar",
  about_h:"About",
  about_p:"Assoc. Prof. Dr. Tolga Öz completed his undergraduate studies in Systems Engineering at the Turkish Military Academy in 1996. He holds master's degrees from Ege University and Dokuz Eylül University, and a PhD in Business Administration from Niğde University (2013). He became an Assistant Professor in 2017 and an Associate Professor in 2021. Alongside his academic work, he serves as Vice Rector and Dean of the Faculty of Aviation Management at the University of Mediterranean Karpasia. His research covers the defense industry, logistics and supply chain management, artificial intelligence applications and sustainability, with articles in SCI/SSCI-indexed journals, book chapters and conference papers. He also supervises master's and doctoral theses.",
  f_pos:"Position",f_pos_v:"Vice Rector; Dean, Faculty of Aviation Management",f_inst:"Institution",f_inst_v:"University of Mediterranean Karpasia",f_loc:"Location",f_loc_v:"Northern Cyprus",f_lang:"Languages",f_lang_v:"Turkish (native), English (C1/C2)",
@@ -17,7 +26,7 @@ en: {
  r4_t:"Sustainability",r4_p:"Sustainable operations, green supply chains and long-term logistics models.",
  pubs_h:"Selected Publications",pubs_recent:"Recent works (from ORCID / OpenAlex)",loading:"Loading…",
  pubs_note:"Updated automatically from",pubs_fail:"Could not load recent works. Please see ORCID.",
- news_h:"Latest News",news_view:"View on LinkedIn →",
+ news_h:"Columns & News",news_view:"View on LinkedIn →",news_read:"Read more →",news_more:"Show more",news_empty:"Columns, news and announcements are shared on LinkedIn.",news_follow:"Follow on LinkedIn →",ty_column:"Column",ty_news:"News",ty_post:"LinkedIn",
  edu_h:"Education",cert_h:"Professional Training & Certificates",exp_h:"Experience",
  contact_h:"Contact",ct_mail:"Email",foot:"All rights reserved.",
  edu:[
@@ -43,20 +52,20 @@ en: {
   ["2000 – 2001","VIP Protocol and Liaison Officer","NATO KFOR HQ, Pristina",""],
   ["1998 – 2001","Staff Officer","NATO Allied Forces Southern Europe, İzmir",""]],
  pubs:[
-  ["2023","The Turkish Defense Industry in the Post-Cold War Era: Bound to Emerge (co-authored book)","Routledge"],
-  ["2022","The Use of Artificial Intelligence for Smart Decision-Making in Smart Cities","Mathematical Problems in Engineering"],
+  ["2023","The Turkish Defense Industry in the Post-Cold War Era: Bound to Emerge (book chapter)","Military Innovation in Türkiye, Routledge, pp. 34–55","10.4324/9781003327127-3"],
+  ["2022","The Use of Artificial Intelligence for Smart Decision-Making in Smart Cities","Mathematical Problems in Engineering","10.1155/2022/6707431"],
   ["2021","Reverse Logistics and Applications in Defense Industry: NAMSA / NSPA Case (book)","National Defense University Press"],
   ["2021","Defense Industry Artificial Intelligence Applications on Warrior's Logistics Sustainment","International Logistics and Supply Chain Congress"],
-  ["2020","Defense Management Technology Applications: From Mercenaries to Private Military Companies","Journal of Security Strategies"],
-  ["2018","Secure and Optimum Fuel Distribution of NATO in a PSO: ISAF Case","Journal of Applied Security Research"],
-  ["2018","The Present Role of Anti-Drone Technologies in Modern Warfare and Projected Developments","Journal of Security Strategies"]]
+  ["2020","Defense Management Technology Applications: From Mercenaries to Private Military Companies","Journal of Security Strategies","10.17752/guvenlikstrtj.768613"],
+  ["2019","The Present Role of Anti-Drone Technologies in Modern Warfare and Projected Developments","Journal of Security Strategies","10.17752/guvenlikstrtj.668216"],
+  ["2018","Secure and Optimum Fuel Distribution of NATO in a PSO: ISAF Case","Journal of Applied Security Research","10.1080/19361610.2017.1354271"]]
 },
 tr: {
- nav_about:"Hakkında",nav_research:"Araştırma",nav_pubs:"Yayınlar",nav_news:"Haberler",nav_cv:"Özgeçmiş",nav_contact:"İletişim",
+ nav_about:"Hakkında",nav_research:"Araştırma",nav_pubs:"Yayınlar",nav_news:"Köşe Yazıları & Haberler",nav_cv:"Özgeçmiş",nav_contact:"İletişim",
  hero_eyebrow:"Rektör Yardımcısı · Havacılık Yönetimi Fakültesi Dekanı · Emekli Albay",
  hero_lead:"University of Mediterranean Karpasia (Kuzey Kıbrıs) akademisyeni ve emekli Albay. Savunma sanayii, lojistik ve tedarik zinciri yönetimi, yapay zekâ uygulamaları ve sürdürülebilirlik üzerine çalışmaktadır.",
  hero_cta1:"Araştırmalar",hero_cta2:"İletişime Geç",
- st_cit:"Google Scholar atıf",st_h:"Web of Science h-indeksi",st_yrs:"Yıllık NATO ve askerî hizmet",st_books:"Yayımlanmış kitap",
+ st_cit:"Google Scholar atıf",st_h:"Google Scholar h-indeksi",st_yrs:"Yıllık NATO ve askerî hizmet",st_books:"Google Scholar'da çalışma",
  about_h:"Hakkında",
  about_p:"Doç. Dr. Tolga Öz, lisans eğitimini 1996 yılında Kara Harp Okulu Sistem Mühendisliği bölümünde tamamlamıştır. Ege Üniversitesi ve Dokuz Eylül Üniversitesi'nden yüksek lisans, 2013 yılında Niğde Üniversitesi'nden İşletme alanında doktora derecesi almıştır. 2017'de Dr. Öğretim Üyesi, 2021'de Doçent unvanını almıştır. Akademik çalışmalarının yanında University of Mediterranean Karpasia'da Rektör Yardımcısı ve Havacılık Yönetimi Fakültesi Dekanı olarak görev yapmaktadır. Araştırma alanları arasında savunma sanayii, lojistik ve tedarik zinciri yönetimi, yapay zekâ uygulamaları ve sürdürülebilirlik bulunmaktadır. Bu alanlarda SCI/SSCI gibi uluslararası indekslerde taranan makaleleri, kitap bölümleri ve konferans bildirileri vardır. Aynı zamanda yüksek lisans ve doktora tezlerine danışmanlık yapmaktadır.",
  f_pos:"Görev",f_pos_v:"Rektör Yardımcısı; Havacılık Yönetimi Fakültesi Dekanı",f_inst:"Kurum",f_inst_v:"University of Mediterranean Karpasia",f_loc:"Konum",f_loc_v:"Kuzey Kıbrıs",f_lang:"Diller",f_lang_v:"Türkçe (ana dil), İngilizce (C1/C2)",
@@ -68,7 +77,7 @@ tr: {
  r4_t:"Sürdürülebilirlik",r4_p:"Sürdürülebilir operasyonlar, yeşil tedarik zinciri ve uzun vadeli lojistik modelleri.",
  pubs_h:"Seçilmiş Yayınlar",pubs_recent:"Son çalışmalar (ORCID / OpenAlex)",loading:"Yükleniyor…",
  pubs_note:"Otomatik güncellenir:",pubs_fail:"Son çalışmalar yüklenemedi. Lütfen ORCID profiline bakınız.",
- news_h:"Son Paylaşımlar",news_view:"LinkedIn'de gör →",
+ news_h:"Köşe Yazıları & Haberler",news_view:"LinkedIn'de gör →",news_read:"Devamını oku →",news_more:"Daha fazla göster",news_empty:"Köşe yazıları, haberler ve duyurular LinkedIn üzerinden paylaşılıyor.",news_follow:"LinkedIn'de takip et →",ty_column:"Köşe Yazısı",ty_news:"Haber",ty_post:"LinkedIn",
  edu_h:"Eğitim",cert_h:"Mesleki Eğitim ve Sertifikalar",exp_h:"Deneyim",
  contact_h:"İletişim",ct_mail:"E-posta",foot:"Tüm hakları saklıdır.",
  edu:[
@@ -98,7 +107,8 @@ tr: {
 T.tr.pubs = T.en.pubs.map((p,i)=>p.slice()); // titles are English originals
 T.tr.pubs[2][1]="Reverse Logistics and Applications in Defense Industry: NAMSA / NSPA Case (kitap)";
 T.tr.pubs[2][2]="Milli Savunma Üniversitesi Yayınevi";
-T.tr.pubs[0][1]="The Turkish Defense Industry in the Post-Cold War Era: Bound to Emerge (ortak yazarlı kitap)";
+T.tr.pubs[0][1]="The Turkish Defense Industry in the Post-Cold War Era: Bound to Emerge (kitap bölümü)";
+T.tr.pubs[0][2]="Military Innovation in Türkiye, Routledge, s. 34–55";
 
 const heroName = {en:"Assoc. Prof. Dr.", tr:"Doç. Dr."};
 let lang = "en", auto = null, posts = [];
@@ -106,19 +116,45 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function tl(rows){return rows.map(r=>`<div><span class="yr">${esc(r[0])}</span><p><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?" · "+esc(r[3]):""}</small></p></div>`).join("")}
-function pubList(rows){return rows.map(r=>`<li><span class="yr">${esc(r[0])}</span><div><b>${esc(r[1])}</b><em>${esc(r[2])}</em></div></li>`).join("")}
+let wos={}; // doi -> Web of Science id, read from ORCID
+function pubList(rows){return rows.map(r=>{
+  const doi=(r[3]||"").toLowerCase(), t=esc(r[1]), id=wos[doi];
+  return `<li><span class="yr">${esc(r[0])}</span><div><b>${doi?`<a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}`+
+    (id?` <a class="tag wos" href="https://www.webofscience.com/wos/woscc/full-record/${esc(id)}" target="_blank" rel="noopener">Web of Science</a>`:"")+`</em></div></li>`;
+}).join("")}
 
 function renderAuto(){
   const el=$("#pubs-auto");
   if(auto===null){el.innerHTML=`<li class="muted">${T[lang].loading}</li>`;return}
   el.innerHTML = auto.length ? pubList(auto) : `<li class="muted">${T[lang].pubs_fail}</li>`;
 }
-function renderPosts(){
-  const sec=$("#news");
-  sec.hidden = !posts.length;
-  $("#news-list").innerHTML = posts.map(p=>`<article class="card"><small class="muted">${esc(p.date||"")}</small><p>${esc(p["text_"+lang]||p.text_en||"")}</p>${p.embed?`<iframe src="${esc(p.embed)}" loading="lazy" allowfullscreen></iframe>`:""}<a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">${T[lang].news_view}</a></article>`).join("");
-  document.querySelector('a[href="#news"]').hidden = !posts.length;
+// A LinkedIn post link carries its id; the embed address and the date both come from it
+function liPost(url){
+  const m=/^https:\/\/([a-z]+\.)?linkedin\.com\/.*?(activity|share|ugcPost)[:-](\d{15,})/i.exec(decodeURIComponent(url));
+  if(!m)return null;
+  const kind=m[2].toLowerCase()==="ugcpost"?"ugcPost":m[2].toLowerCase();
+  return {embed:`https://www.linkedin.com/embed/feed/update/urn:li:${kind}:${m[3]}`,
+          date:new Date(Number(BigInt(m[3])>>22n)).toISOString().slice(0,10)};
 }
+let newsAll=false;
+function renderPosts(){
+  const t=T[lang], box=$("#news-list");
+  const shown=newsAll?posts:posts.slice(0,NEWS_MAX);
+  box.innerHTML = shown.map(p=>{
+    const type=["column","news"].includes(p.type)?p.type:"post", li=/linkedin\.com/.test(p.url);
+    const title=p["title_"+lang]||p.title||"", text=p["text_"+lang]||p.text||"";
+    const when=p.date?new Date(p.date+"T12:00:00").toLocaleDateString(lang==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+    return `<article class="card"><p class="meta"><span class="tag">${t["ty_"+type]}</span>${esc([p.source,when].filter(Boolean).join(" · "))}</p>`+
+      (title?`<h3>${esc(title)}</h3>`:"")+(text?`<p>${esc(text)}</p>`:"")+
+      (p.embed?`<iframe src="${esc(p.embed)}" title="${esc(title||"LinkedIn")}" loading="lazy" allowfullscreen></iframe>`:"")+
+      `<a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">${li?t.news_view:t.news_read}</a>`+
+      (p.linkedin?`<a class="src alt-src" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:"")+`</article>`;
+  }).join("") || `<article class="card"><p>${t.news_empty}</p><a class="src" href="${LINKEDIN}" target="_blank" rel="noopener">${t.news_follow}</a></article>`;
+  $("#news-more").hidden = newsAll || posts.length<=NEWS_MAX;
+}
+$("#news-more").onclick=()=>{newsAll=true;renderPosts()};
+const renderProfiles=()=>$("#profiles").innerHTML=PROFILES.filter(p=>p[1]).map(p=>`<a href="${esc(p[1])}" target="_blank" rel="noopener">${p[0]} ↗</a>`).join("");
+renderProfiles();
 function setLang(l){
   lang=l; const t=T[l];
   document.documentElement.lang=l;
@@ -138,14 +174,42 @@ $("#yr").textContent=new Date().getFullYear();
 setLang(localStorage.getItem("lang")||"en");
 
 // Recent works: ORCID -> OpenAlex (free, no key)
-fetch(`https://api.openalex.org/works?filter=author.orcid:${ORCID},type:article|book-chapter|book&sort=publication_date:desc&per-page=8&select=title,publication_year,primary_location`)
+fetch(`https://api.openalex.org/works?filter=author.orcid:${ORCID},type:article|book-chapter|book&sort=publication_date:desc&per-page=8&select=title,doi,publication_year,primary_location`)
   .then(r=>r.json()).then(d=>{
-    auto=d.results.map(w=>[w.publication_year,w.title,(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||""]);
+    auto=d.results.map(w=>[w.publication_year,w.title,(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||"",(w.doi||"").replace("https://doi.org/","")]);
     renderAuto();
   }).catch(()=>{auto=[];renderAuto()});
 
-// LinkedIn posts: edit posts.json
-fetch("posts.json").then(r=>r.json()).then(d=>{posts=d;renderPosts()}).catch(()=>{});
+// Web of Science: records and ResearcherID that ORCID holds
+const orcid=p=>fetch(`https://pub.orcid.org/v3.0/${ORCID}/${p}`,{headers:{Accept:"application/json"}}).then(r=>r.json());
+orcid("works").then(d=>{
+  d.group.forEach(g=>{
+    const ids=g["work-summary"].flatMap(s=>s["external-ids"]["external-id"]);
+    const get=t=>(ids.find(i=>i["external-id-type"]===t)||{})["external-id-value"];
+    if(get("doi")&&get("wosuid"))wos[get("doi").toLowerCase()]=get("wosuid");
+  });
+  $("#pubs-sel").innerHTML=pubList(T[lang].pubs); renderAuto();
+}).catch(()=>{});
+orcid("external-identifiers").then(d=>{
+  const id=d["external-identifier"].find(i=>/researcher ?id/i.test(i["external-id-type"]));
+  const url=id&&(id["external-id-url"]||{}).value;
+  if(/^https?:\/\//.test(url||"")){PROFILES.find(p=>p[0]==="Web of Science")[1]=url;renderProfiles()}
+}).catch(()=>{});
+
+// Columns, news and LinkedIn posts: posts.json (a LinkedIn entry only needs "url")
+fetch("posts.json").then(r=>r.json()).then(d=>{
+  posts=d.filter(p=>/^https:\/\//.test(p.url||"")).map(p=>({...liPost(p.url),...p}))
+    .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  renderPosts();
+}).catch(()=>{});
+
+// Google Scholar citations and h-index: scholar.json is refreshed by the GitHub Action
+fetch("scholar.json").then(r=>r.json()).then(d=>{
+  if(!(d.citations>0))return;
+  [["#st-cit",d.citations],["#st-h",d.h_index]].forEach(([s,n])=>{
+    if(n>0){const b=$(s); b.dataset.count=n; b.dataset.suf=""; b.textContent=n}
+  });
+}).catch(()=>{});
 
 /* ===== v2 effects ===== */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -178,11 +242,12 @@ addEventListener("scroll",()=>{
 },{passive:true});
 
 // reveal + count-up + active link
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
 document.querySelectorAll("[data-count]").forEach(b=>{
-  const to=+b.dataset.count,suf=b.dataset.suf||"",t0=performance.now()+700;
+  const t0=performance.now()+700;
   (function step(t){
+    const to=+b.dataset.count,suf=b.dataset.suf||"";
     const p=Math.min(Math.max((t-t0)/1600,0),1), e=1-Math.pow(1-p,3);
     b.textContent=Math.round(to*e)+(p>=1?suf:"");
     if(p<1&&!reduce)requestAnimationFrame(step); else b.textContent=to+suf;

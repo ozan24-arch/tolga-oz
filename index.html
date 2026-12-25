@@ -52,10 +52,10 @@
       </div>
     </div>
     <div class="wrap stats">
-      <div><b data-count="360" data-suf="+">0</b><span data-i18n="st_cit"></span></div>
-      <div><b data-count="6" data-suf="">0</b><span data-i18n="st_h"></span></div>
+      <div><b id="st-cit" data-count="439" data-suf="">0</b><span data-i18n="st_cit"></span></div>
+      <div><b id="st-h" data-count="9" data-suf="">0</b><span data-i18n="st_h"></span></div>
       <div><b data-count="25" data-suf="+">0</b><span data-i18n="st_yrs"></span></div>
-      <div><b data-count="2" data-suf="">0</b><span data-i18n="st_books"></span></div>
+      <div><b data-count="30" data-suf="+">0</b><span data-i18n="st_books"></span></div>
     </div>
   </section>
 
@@ -94,13 +94,15 @@
       <h3 class="sub" data-i18n="pubs_recent"></h3>
       <ol class="pubs reveal" id="pubs-auto"><li class="muted" data-i18n="loading"></li></ol>
       <p class="muted"><span data-i18n="pubs_note"></span> <a href="https://orcid.org/0000-0002-3608-2090" target="_blank" rel="noopener">ORCID 0000-0002-3608-2090</a></p>
+      <div class="profiles" id="profiles"></div>
     </div>
   </section>
 
-  <section id="news" class="sec alt" hidden>
+  <section id="news" class="sec alt">
     <div class="wrap">
       <h2 class="reveal" data-i18n="news_h"></h2>
       <div class="cards reveal" id="news-list"></div>
+      <button class="more" id="news-more" data-i18n="news_more" hidden></button>
     </div>
   </section>
 
