@@ -162,4 +162,3 @@ nav a{white-space:nowrap}
 @media(min-width:821px) and (max-width:960px){.nav-in{gap:16px}nav{gap:14px}nav a{font-size:.86rem}}
 .card .alt-src{margin-left:18px}
 .pubs b a{color:inherit}.pubs b a:hover{color:var(--acc)}
-.tag.wos{font-style:normal;font-size:.76rem;margin:0 0 0 8px;padding:1px 8px}

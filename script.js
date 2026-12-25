@@ -2,7 +2,7 @@ const ORCID = "0000-0002-3608-2090";
 // Profile links: an empty url hides the button
 const PROFILES = [
   ["Google Scholar", "https://scholar.google.com/citations?user=927c7voAAAAJ"],
-  ["Web of Science", ""], // filled from ORCID when a ResearcherID is linked there
+  ["Web of Science", "https://www.webofscience.com/wos/author/record/HHZ-5241-2022"],
   ["ORCID", "https://orcid.org/"+ORCID],
   ["LinkedIn", "https://www.linkedin.com/in/assoc-prof-do%C3%A7-dr-tolga-%C3%B6z-41842243"]
 ];
@@ -116,11 +116,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function tl(rows){return rows.map(r=>`<div><span class="yr">${esc(r[0])}</span><p><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?" · "+esc(r[3]):""}</small></p></div>`).join("")}
-let wos={}; // doi -> Web of Science id, read from ORCID
 function pubList(rows){return rows.map(r=>{
-  const doi=(r[3]||"").toLowerCase(), t=esc(r[1]), id=wos[doi];
-  return `<li><span class="yr">${esc(r[0])}</span><div><b>${doi?`<a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}`+
-    (id?` <a class="tag wos" href="https://www.webofscience.com/wos/woscc/full-record/${esc(id)}" target="_blank" rel="noopener">Web of Science</a>`:"")+`</em></div></li>`;
+  const doi=(r[3]||"").toLowerCase(), t=esc(r[1]);
+  return `<li><span class="yr">${esc(r[0])}</span><div><b>${doi?`<a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">${t}</a>`:t}</b><em>${esc(r[2])}</em></div></li>`;
 }).join("")}
 
 function renderAuto(){
@@ -153,8 +151,7 @@ function renderPosts(){
   $("#news-more").hidden = newsAll || posts.length<=NEWS_MAX;
 }
 $("#news-more").onclick=()=>{newsAll=true;renderPosts()};
-const renderProfiles=()=>$("#profiles").innerHTML=PROFILES.filter(p=>p[1]).map(p=>`<a href="${esc(p[1])}" target="_blank" rel="noopener">${p[0]} ↗</a>`).join("");
-renderProfiles();
+$("#profiles").innerHTML=PROFILES.filter(p=>p[1]).map(p=>`<a href="${esc(p[1])}" target="_blank" rel="noopener">${p[0]} ↗</a>`).join("");
 function setLang(l){
   lang=l; const t=T[l];
   document.documentElement.lang=l;
@@ -179,22 +176,6 @@ fetch(`https://api.openalex.org/works?filter=author.orcid:${ORCID},type:article|
     auto=d.results.map(w=>[w.publication_year,w.title,(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||"",(w.doi||"").replace("https://doi.org/","")]);
     renderAuto();
   }).catch(()=>{auto=[];renderAuto()});
-
-// Web of Science: records and ResearcherID that ORCID holds
-const orcid=p=>fetch(`https://pub.orcid.org/v3.0/${ORCID}/${p}`,{headers:{Accept:"application/json"}}).then(r=>r.json());
-orcid("works").then(d=>{
-  d.group.forEach(g=>{
-    const ids=g["work-summary"].flatMap(s=>s["external-ids"]["external-id"]);
-    const get=t=>(ids.find(i=>i["external-id-type"]===t)||{})["external-id-value"];
-    if(get("doi")&&get("wosuid"))wos[get("doi").toLowerCase()]=get("wosuid");
-  });
-  $("#pubs-sel").innerHTML=pubList(T[lang].pubs); renderAuto();
-}).catch(()=>{});
-orcid("external-identifiers").then(d=>{
-  const id=d["external-identifier"].find(i=>/researcher ?id/i.test(i["external-id-type"]));
-  const url=id&&(id["external-id-url"]||{}).value;
-  if(/^https?:\/\//.test(url||"")){PROFILES.find(p=>p[0]==="Web of Science")[1]=url;renderProfiles()}
-}).catch(()=>{});
 
 // Columns, news and LinkedIn posts: posts.json (a LinkedIn entry only needs "url")
 fetch("posts.json").then(r=>r.json()).then(d=>{
